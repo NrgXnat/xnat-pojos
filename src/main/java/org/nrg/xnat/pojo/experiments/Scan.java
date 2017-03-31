@@ -1,32 +1,36 @@
 package org.nrg.xnat.pojo.experiments;
 
-import org.nrg.xnat.pojo.resources.XnatResource;
+import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class XnatScan {
+public class Scan {
 
-    private XnatImagingSession session;
+    private ImagingSession session;
     private String id;
     private String xsiType;
     private String seriesDescription;
     private String type;
     private String note;
     private String quality = "usable";
-    private final List<XnatResource> scanResources = new ArrayList<>();
+    private final List<Resource> scanResources = new ArrayList<>();
+    private Extension<Scan> extension;
 
-    public XnatScan(XnatImagingSession session, String id) {
+    public Scan(ImagingSession session, String id) {
         this.session = session;
         this.id = id;
     }
 
-    public XnatImagingSession getSession() {
+    public Scan() {}
+
+    public ImagingSession getSession() {
         return session;
     }
 
-    public void setSession(XnatImagingSession session) {
+    public void setSession(ImagingSession session) {
         this.session = session;
     }
 
@@ -78,56 +82,69 @@ public class XnatScan {
         this.quality = quality;
     }
 
-    public List<XnatResource> getScanResources() {
+    public List<Resource> getScanResources() {
         return scanResources;
     }
 
-    public void setScanResources(List<XnatResource> scanResources) {
+    public void setScanResources(List<Resource> scanResources) {
         ListUtils.copyInto(scanResources, this.scanResources);
     }
 
-    public XnatScan session(XnatImagingSession session) {
+    public Extension<Scan> getExtension() {
+        return extension;
+    }
+
+    public void setExtension(Extension<Scan> extension) {
+        this.extension = extension;
+    }
+
+    public Scan session(ImagingSession session) {
         setSession(session);
         return this;
     }
 
-    public XnatScan id(String id) {
+    public Scan id(String id) {
         setId(id);
         return this;
     }
 
-    public XnatScan xsiType(String xsiType) {
+    public Scan xsiType(String xsiType) {
         setXsiType(xsiType);
         return this;
     }
 
-    public XnatScan seriesDescription(String seriesDescription) {
+    public Scan seriesDescription(String seriesDescription) {
         setSeriesDescription(seriesDescription);
         return this;
     }
 
-    public XnatScan type(String type) {
+    public Scan type(String type) {
         setType(type);
         return this;
     }
 
-    public XnatScan note(String note) {
+    public Scan note(String note) {
         setNote(note);
         return this;
     }
 
-    public XnatScan quality(String quality) {
+    public Scan quality(String quality) {
         setQuality(quality);
         return this;
     }
 
-    public XnatScan scanResources(List<XnatResource> scanResources) {
+    public Scan scanResources(List<Resource> scanResources) {
         setScanResources(scanResources);
         return this;
     }
 
-    public XnatScan addResource(XnatResource resource) {
+    public Scan addResource(Resource resource) {
         scanResources.add(resource);
+        return this;
+    }
+
+    public Scan extension(Extension<Scan> extension) {
+        setExtension(extension);
         return this;
     }
 

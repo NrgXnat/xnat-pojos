@@ -1,12 +1,12 @@
 package org.nrg.xnat.test;
 
 import org.nrg.xnat.enums.Accessibility;
-import org.nrg.xnat.pojo.XnatInvestigator;
-import org.nrg.xnat.pojo.XnatProject;
-import org.nrg.xnat.pojo.XnatSubject;
-import org.nrg.xnat.pojo.XnatUser;
-import org.nrg.xnat.pojo.resources.XnatProjectResource;
-import org.nrg.xnat.pojo.resources.XnatResource;
+import org.nrg.xnat.pojo.Investigator;
+import org.nrg.xnat.pojo.Project;
+import org.nrg.xnat.pojo.Subject;
+import org.nrg.xnat.pojo.User;
+import org.nrg.xnat.pojo.resources.ProjectResource;
+import org.nrg.xnat.pojo.resources.Resource;
 import org.testng.annotations.Test;
 
 import java.util.Arrays;
@@ -15,11 +15,11 @@ import java.util.List;
 
 import static org.testng.AssertJUnit.*;
 
-public class TestXnatProject {
+public class TestProject {
 
     @Test
     public void testDefaults() {
-        final XnatProject project = new XnatProject();
+        final Project project = new Project();
         final String generatedId = project.getId();
 
         assertNotNull(generatedId);
@@ -30,12 +30,12 @@ public class TestXnatProject {
 
     @Test
     public void testFullProject() {
-        final XnatInvestigator investigator1 = new XnatInvestigator().firstname("Test").lastname("User");
-        final XnatInvestigator investigator2 = new XnatInvestigator().firstname("Other").lastname("Person");
-        final XnatUser userA = new XnatUser("userA");
-        final XnatUser userB = new XnatUser("userB");
-        final XnatUser userC = new XnatUser("userC");
-        final XnatUser userD = new XnatUser("userD");
+        final Investigator investigator1 = new Investigator().firstname("Test").lastname("User");
+        final Investigator investigator2 = new Investigator().firstname("Other").lastname("Person");
+        final User userA = new User("userA");
+        final User userB = new User("userB");
+        final User userC = new User("userC");
+        final User userD = new User("userD");
 
         final String id = "test_project001";
         final String runningTitle = "Test Study 001";
@@ -43,14 +43,14 @@ public class TestXnatProject {
         final String description = "This is part of a unit test for xnat-pojos.";
         final List<String> keywords = Arrays.asList("key1", "key2");
         final List<String> aliases = Arrays.asList("altName1", "altNameA");
-        final XnatInvestigator pi = investigator1;
-        final List<XnatInvestigator> investigators = Collections.singletonList(investigator2);
-        final List<XnatUser> owners = Collections.singletonList(userA);
-        final List<XnatUser> members = Collections.singletonList(userB);
-        final List<XnatUser> collaborators = Arrays.asList(userC, userD);
+        final Investigator pi = investigator1;
+        final List<Investigator> investigators = Collections.singletonList(investigator2);
+        final List<User> owners = Collections.singletonList(userA);
+        final List<User> members = Collections.singletonList(userB);
+        final List<User> collaborators = Arrays.asList(userC, userD);
         final Accessibility accessibility = Accessibility.PUBLIC;
 
-        final XnatProject project = new XnatProject(id).runningTitle(runningTitle).title(title).description(description).keywords(keywords).aliases(aliases).
+        final Project project = new Project(id).runningTitle(runningTitle).title(title).description(description).keywords(keywords).aliases(aliases).
                 pi(pi).investigators(investigators).owners(owners).members(members).collaborators(collaborators).accessibility(accessibility);
         assertEquals(id, project.getId());
         assertEquals(runningTitle, project.getRunningTitle());
@@ -67,13 +67,13 @@ public class TestXnatProject {
         assertTrue(project.getSubjects().isEmpty());
         assertTrue(project.getProjectResources().isEmpty());
 
-        final XnatSubject subjectA = new XnatSubject(project, "testSubjectA");
-        final XnatSubject subjectB = new XnatSubject(project, "testSubjectB");
-        final XnatSubject subjectC = new XnatSubject(project, "testSubjectC");
-        final List<XnatSubject> subjects = Arrays.asList(subjectA, subjectB, subjectC);
-        final XnatResource resourceA = new XnatProjectResource(project, "resourceA");
-        final XnatResource resourceB = new XnatProjectResource(project, "resourceB");
-        final List<XnatResource> resources = Arrays.asList(resourceA, resourceB);
+        final Subject subjectA = new Subject(project, "testSubjectA");
+        final Subject subjectB = new Subject(project, "testSubjectB");
+        final Subject subjectC = new Subject(project, "testSubjectC");
+        final List<Subject> subjects = Arrays.asList(subjectA, subjectB, subjectC);
+        final Resource resourceA = new ProjectResource(project, "resourceA");
+        final Resource resourceB = new ProjectResource(project, "resourceB");
+        final List<Resource> resources = Arrays.asList(resourceA, resourceB);
 
         project.resources(Arrays.asList(resourceA, resourceB)).subjects(Arrays.asList(subjectA, subjectB, subjectC));
         assertEquals(subjects, project.getSubjects());

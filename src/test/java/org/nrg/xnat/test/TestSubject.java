@@ -2,14 +2,14 @@ package org.nrg.xnat.test;
 
 import org.nrg.xnat.enums.Gender;
 import org.nrg.xnat.enums.Handedness;
-import org.nrg.xnat.pojo.XnatProject;
-import org.nrg.xnat.pojo.XnatShare;
-import org.nrg.xnat.pojo.XnatSubject;
-import org.nrg.xnat.pojo.experiments.XnatImagingSession;
-import org.nrg.xnat.pojo.experiments.XnatNonimagingAssessor;
-import org.nrg.xnat.pojo.experiments.XnatSubjectAssessor;
-import org.nrg.xnat.pojo.resources.XnatResource;
-import org.nrg.xnat.pojo.resources.XnatSubjectResource;
+import org.nrg.xnat.pojo.Project;
+import org.nrg.xnat.pojo.Share;
+import org.nrg.xnat.pojo.Subject;
+import org.nrg.xnat.pojo.experiments.ImagingSession;
+import org.nrg.xnat.pojo.experiments.NonimagingAssessor;
+import org.nrg.xnat.pojo.experiments.SubjectAssessor;
+import org.nrg.xnat.pojo.resources.Resource;
+import org.nrg.xnat.pojo.resources.SubjectResource;
 import org.testng.annotations.Test;
 
 import java.util.Arrays;
@@ -18,15 +18,15 @@ import java.util.List;
 
 import static org.testng.AssertJUnit.*;
 
-public class TestXnatSubject {
+public class TestSubject {
 
     @Test
     public void testDefaults() {
         final Gender gender = Gender.UNKNOWN;
         final Handedness handedness = Handedness.UNKNOWN;
-        final XnatProject project = new XnatProject();
+        final Project project = new Project();
 
-        final XnatSubject subject = new XnatSubject(project);
+        final Subject subject = new Subject(project);
         final String generatedLabel = subject.getLabel();
 
         assertNotNull(generatedLabel);
@@ -36,9 +36,9 @@ public class TestXnatSubject {
 
     @Test
     public void testFullSubject() {
-        final XnatProject project = new XnatProject();
-        final XnatProject otherProject = new XnatProject();
-        final XnatProject otherProject2 = new XnatProject();
+        final Project project = new Project();
+        final Project otherProject = new Project();
+        final Project otherProject2 = new Project();
 
         final String label = "test_subjectA";
         final Gender gender = Gender.MALE;
@@ -49,7 +49,7 @@ public class TestXnatSubject {
         final int height = 72;
         final int weight = 200;
         final String src = "src";
-        final XnatSubject subject = new XnatSubject(project, label).gender(gender).yob(yob).handedness(handedness).
+        final Subject subject = new Subject(project, label).gender(gender).yob(yob).handedness(handedness).
                 race(race).ethnicity(ethnicity).height(height).weight(weight).src(src);
 
         assertEquals(label, subject.getLabel());
@@ -62,14 +62,14 @@ public class TestXnatSubject {
         assertEquals(weight, subject.getWeight());
         assertEquals(src, subject.getSrc());
 
-        final XnatShare share1 = new XnatShare(otherProject, "new_label");
-        final XnatShare share2 = new XnatShare(otherProject2, "new_label2");
-        final List<XnatShare> shares = Arrays.asList(share1, share2);
-        final XnatResource resource = new XnatSubjectResource(project, subject, "resource");
-        final List<XnatResource> resources = Collections.singletonList(resource);
-        final XnatSubjectAssessor session = new XnatImagingSession(project, subject);
-        final XnatSubjectAssessor assessor = new XnatNonimagingAssessor(project, subject, "form1");
-        final List<XnatSubjectAssessor> subjectAssessors = Arrays.asList(session, assessor);
+        final Share share1 = new Share(otherProject.getId(), "new_label");
+        final Share share2 = new Share(otherProject2.getId(), "new_label2");
+        final List<Share> shares = Arrays.asList(share1, share2);
+        final Resource resource = new SubjectResource(project, subject, "resource");
+        final List<Resource> resources = Collections.singletonList(resource);
+        final SubjectAssessor session = new ImagingSession(project, subject);
+        final SubjectAssessor assessor = new NonimagingAssessor(project, subject, "form1");
+        final List<SubjectAssessor> subjectAssessors = Arrays.asList(session, assessor);
         subject.shares(shares).resources(resources).experiments(subjectAssessors);
 
         assertEquals(shares, subject.getShares());

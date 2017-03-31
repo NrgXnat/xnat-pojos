@@ -1,5 +1,7 @@
 package org.nrg.xnat.enums;
 
+import org.apache.commons.lang3.StringUtils;
+
 public enum Accessibility {
     PUBLIC ("public"),
     PROTECTED ("protected"),
@@ -9,6 +11,13 @@ public enum Accessibility {
 
     Accessibility(String name) {
         this.name = name;
+    }
+
+    public static Accessibility get(String value) {
+        for (Accessibility accessibility : values()) {
+            if (StringUtils.equalsIgnoreCase(accessibility.name, value)) return accessibility;
+        }
+        return null;
     }
 
     @Override

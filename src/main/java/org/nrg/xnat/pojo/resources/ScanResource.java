@@ -1,6 +1,6 @@
 package org.nrg.xnat.pojo.resources;
 
-public class XnatScanResource extends XnatResource {
+public class ScanResource extends Resource {
 
     @Override
     public String resourceUrl() {

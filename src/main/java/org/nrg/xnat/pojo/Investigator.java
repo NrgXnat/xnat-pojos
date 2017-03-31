@@ -1,15 +1,18 @@
 package org.nrg.xnat.pojo;
 
-public class XnatInvestigator {
-    protected String title;
-    protected String firstname;
-    protected String lastname;
-    protected String institution;
-    protected String department;
-    protected String email;
-    protected String phone;
+import org.nrg.xnat.Extension;
 
-    public XnatInvestigator() {}
+public class Investigator {
+    private String title;
+    private String firstname;
+    private String lastname;
+    private String institution;
+    private String department;
+    private String email;
+    private String phone;
+    private Extension<Investigator> extension;
+
+    public Investigator() {}
 
     public String getFullName() {
         return (firstname != null && lastname != null) ? String.format("%s, %s", lastname, firstname) : null;
@@ -71,38 +74,51 @@ public class XnatInvestigator {
         this.phone = phone;
     }
 
-    public XnatInvestigator title(String title) {
+    public Extension<Investigator> getExtension() {
+        return extension;
+    }
+
+    public void setExtension(Extension<Investigator> extension) {
+        this.extension = extension;
+    }
+
+    public Investigator title(String title) {
         setTitle(title);
         return this;
     }
 
-    public XnatInvestigator firstname(String firstname) {
+    public Investigator firstname(String firstname) {
         setFirstname(firstname);
         return this;
     }
 
-    public XnatInvestigator lastname(String lastname) {
+    public Investigator lastname(String lastname) {
         setLastname(lastname);
         return this;
     }
 
-    public XnatInvestigator institution(String institution) {
+    public Investigator institution(String institution) {
         setInstitution(institution);
         return this;
     }
 
-    public XnatInvestigator department(String department) {
+    public Investigator department(String department) {
         setDepartment(department);
         return this;
     }
 
-    public XnatInvestigator phone(String phone) {
+    public Investigator phone(String phone) {
         setPhone(phone);
         return this;
     }
 
-    public XnatInvestigator email(String email) {
+    public Investigator email(String email) {
         setEmail(email);
+        return this;
+    }
+
+    public Investigator extension(Extension<Investigator> extension) {
+        setExtension(extension);
         return this;
     }
 
@@ -111,7 +127,7 @@ public class XnatInvestigator {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        XnatInvestigator that = (XnatInvestigator) o;
+        Investigator that = (Investigator) o;
 
         if (title != null ? !title.equals(that.title) : that.title != null) return false;
         if (firstname != null ? !firstname.equals(that.firstname) : that.firstname != null) return false;

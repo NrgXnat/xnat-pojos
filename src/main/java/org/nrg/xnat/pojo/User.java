@@ -1,6 +1,8 @@
 package org.nrg.xnat.pojo;
 
-public class XnatUser {
+import org.nrg.xnat.Extension;
+
+public class User {
 
     private String username;
     private String password;
@@ -10,12 +12,13 @@ public class XnatUser {
     private boolean verified;
     private boolean enabled;
     private boolean admin;
+    private Extension<User> extension;
 
-    public XnatUser(String username) {
+    public User(String username) {
         this.username = username;
     }
 
-    public XnatUser() {}
+    public User() {}
 
     public String getUsername() {
         return username;
@@ -81,44 +84,61 @@ public class XnatUser {
         this.admin = admin;
     }
 
-    public XnatUser username(String username) {
+    public Extension<User> getExtension() {
+        return extension;
+    }
+
+    public void setExtension(Extension<User> extension) {
+        this.extension = extension;
+    }
+
+    public User username(String username) {
         setUsername(username);
         return this;
     }
 
-    public XnatUser password(String password) {
+    public User password(String password) {
         setPassword(password);
         return this;
     }
 
-    public XnatUser email(String email) {
+    public User email(String email) {
         setEmail(email);
         return this;
     }
 
-    public XnatUser firstName(String firstName) {
+    public User firstName(String firstName) {
         setFirstName(firstName);
         return this;
     }
 
-    public XnatUser lastName(String lastName) {
+    public User lastName(String lastName) {
         setLastName(lastName);
         return this;
     }
 
-    public XnatUser verified(boolean verified) {
+    public User verified(boolean verified) {
         setVerified(verified);
         return this;
     }
 
-    public XnatUser enabled(boolean enabled) {
+    public User enabled(boolean enabled) {
         setEnabled(enabled);
         return this;
     }
 
-    public XnatUser admin(boolean admin) {
+    public User admin(boolean admin) {
         setAdmin(admin);
         return this;
     }
 
+    public User extension(Extension<User> extension) {
+        setExtension(extension);
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s, %s (%s)", lastName, firstName, username);
+    }
 }

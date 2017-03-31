@@ -1,6 +1,6 @@
 package org.nrg.xnat.pojo.resources;
 
-public class XnatSessionAssessorResource extends XnatResource {
+public class SessionAssessorResource extends Resource {
 
     @Override
     public String resourceUrl() {

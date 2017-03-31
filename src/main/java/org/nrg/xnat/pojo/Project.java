@@ -1,35 +1,37 @@
 package org.nrg.xnat.pojo;
 
+import org.nrg.xnat.Extension;
 import org.nrg.xnat.enums.Accessibility;
-import org.nrg.xnat.pojo.resources.XnatResource;
+import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 import org.nrg.xnat.util.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class XnatProject {
+public class Project {
 
-    protected String id;
-    protected String runningTitle;
-    protected String title;
-    protected String description;
-    protected final List<String> keywords = new ArrayList<>();
-    protected final List<String> aliases = new ArrayList<>();
-    protected XnatInvestigator pi;
-    protected final List<XnatInvestigator> investigators = new ArrayList<>();
-    protected final List<XnatUser> owners = new ArrayList<>();
-    protected final List<XnatUser> members = new ArrayList<>();
-    protected final List<XnatUser> collaborators = new ArrayList<>();
-    protected Accessibility accessibility = Accessibility.PRIVATE;
-    protected final List<XnatSubject> subjects = new ArrayList<>();
-    protected final List<XnatResource> projectResources = new ArrayList<>();
+    private String id;
+    private String runningTitle;
+    private String title;
+    private String description;
+    private final List<String> keywords = new ArrayList<>();
+    private final List<String> aliases = new ArrayList<>();
+    private Investigator pi;
+    private final List<Investigator> investigators = new ArrayList<>();
+    private final List<User> owners = new ArrayList<>();
+    private final List<User> members = new ArrayList<>();
+    private final List<User> collaborators = new ArrayList<>();
+    private Accessibility accessibility = Accessibility.PRIVATE;
+    private final List<Subject> subjects = new ArrayList<>();
+    private final List<Resource> projectResources = new ArrayList<>();
+    private Extension<Project> extension;
 
-    public XnatProject(String id) {
+    public Project(String id) {
         setId(id);
     }
 
-    public XnatProject() {
+    public Project() {
         this(RandomUtils.randomID());
     }
 
@@ -81,43 +83,43 @@ public class XnatProject {
         ListUtils.copyInto(aliases, this.aliases);
     }
 
-    public XnatInvestigator getPi() {
+    public Investigator getPi() {
         return pi;
     }
 
-    public void setPi(XnatInvestigator pi) {
+    public void setPi(Investigator pi) {
         this.pi = pi;
     }
 
-    public List<XnatInvestigator> getInvestigators() {
+    public List<Investigator> getInvestigators() {
         return investigators;
     }
 
-    public void setInvestigators(List<XnatInvestigator> investigators) {
+    public void setInvestigators(List<Investigator> investigators) {
         ListUtils.copyInto(investigators, this.investigators);
     }
 
-    public List<XnatUser> getOwners() {
+    public List<User> getOwners() {
         return owners;
     }
 
-    public void setOwners(List<XnatUser> owners) {
+    public void setOwners(List<User> owners) {
         ListUtils.copyInto(owners, this.owners);
     }
 
-    public List<XnatUser> getMembers() {
+    public List<User> getMembers() {
         return members;
     }
 
-    public void setMembers(List<XnatUser> members) {
+    public void setMembers(List<User> members) {
         ListUtils.copyInto(members, this.members);
     }
 
-    public List<XnatUser> getCollaborators() {
+    public List<User> getCollaborators() {
         return collaborators;
     }
 
-    public void setCollaborators(List<XnatUser> collaborators) {
+    public void setCollaborators(List<User> collaborators) {
         ListUtils.copyInto(collaborators, this.collaborators);
     }
 
@@ -129,128 +131,150 @@ public class XnatProject {
         this.accessibility = accessibility;
     }
 
-    public List<XnatSubject> getSubjects() {
+    public void setAccessibility(String accessibility) {
+        setAccessibility(Accessibility.get(accessibility));
+    }
+
+    public List<Subject> getSubjects() {
         return subjects;
     }
 
-    public void setSubjects(List<XnatSubject> subjects) {
+    public void setSubjects(List<Subject> subjects) {
         ListUtils.copyInto(subjects, this.subjects);
     }
 
-    public List<XnatResource> getProjectResources() {
+    public List<Resource> getProjectResources() {
         return projectResources;
     }
 
-    public void setProjectResources(List<XnatResource> projectResources) {
+    public void setProjectResources(List<Resource> projectResources) {
         ListUtils.copyInto(projectResources, this.projectResources);
     }
 
-    public XnatProject id(String id) {
+    public Extension<Project> getExtension() {
+        return extension;
+    }
+
+    public void setExtension(Extension<Project> extension) {
+        this.extension = extension;
+    }
+
+    public Project id(String id) {
         setId(id);
         return this;
     }
 
-    public XnatProject randomId() {
+    public Project randomId() {
         return id(RandomUtils.randomID());
     }
 
-    public XnatProject runningTitle(String runningTitle) {
+    public Project runningTitle(String runningTitle) {
         setRunningTitle(runningTitle);
         return this;
     }
 
-    public XnatProject title(String title) {
+    public Project title(String title) {
         setTitle(title);
         return this;
     }
 
-    public XnatProject description(String description) {
+    public Project description(String description) {
         setDescription(description);
         return this;
     }
 
-    public XnatProject keywords(List<String> keywords) {
+    public Project keywords(List<String> keywords) {
         setKeywords(keywords);
         return this;
     }
 
-    public XnatProject addKeyword(String keyword) {
+    public Project addKeyword(String keyword) {
         keywords.add(keyword);
         return this;
     }
 
-    public XnatProject aliases(List<String> aliases) {
+    public Project aliases(List<String> aliases) {
         setAliases(aliases);
         return this;
     }
 
-    public XnatProject addAlias(String alias) {
+    public Project addAlias(String alias) {
         aliases.add(alias);
         return this;
     }
 
-    public XnatProject pi(XnatInvestigator pi) {
+    public Project pi(Investigator pi) {
         setPi(pi);
         return this;
     }
 
-    public XnatProject investigators(List<XnatInvestigator> investigators) {
+    public Project investigators(List<Investigator> investigators) {
         setInvestigators(investigators);
         return this;
     }
 
-    public XnatProject owners(List<XnatUser> owners) {
+    public Project owners(List<User> owners) {
         setOwners(owners);
         return this;
     }
 
-    public XnatProject addOwner(XnatUser owner) {
+    public Project addOwner(User owner) {
         owners.add(owner);
         return this;
     }
 
-    public XnatProject members(List<XnatUser> members) {
+    public Project members(List<User> members) {
         setMembers(members);
         return this;
     }
 
-    public XnatProject addMember(XnatUser member) {
+    public Project addMember(User member) {
         members.add(member);
         return this;
     }
 
-    public XnatProject collaborators(List<XnatUser> collaborators) {
+    public Project collaborators(List<User> collaborators) {
         setCollaborators(collaborators);
         return this;
     }
 
-    public XnatProject addCollaborator(XnatUser collaborator) {
+    public Project addCollaborator(User collaborator) {
         collaborators.add(collaborator);
         return this;
     }
 
-    public XnatProject accessibility(Accessibility accessibility) {
+    public Project accessibility(Accessibility accessibility) {
         setAccessibility(accessibility);
         return this;
     }
 
-    public XnatProject subjects(List<XnatSubject> subjects) {
+    public Project accessibility(String accessibility) {
+        setAccessibility(accessibility);
+        return this;
+    }
+
+    public Project subjects(List<Subject> subjects) {
         setSubjects(subjects);
         return this;
     }
 
-    public XnatProject addSubject(XnatSubject subject) {
+    public Project addSubject(Subject subject) {
         subjects.add(subject);
         return this;
     }
 
-    public XnatProject resources(List<XnatResource> resources) {
+    public Project resources(List<Resource> resources) {
         setProjectResources(resources);
         return this;
     }
 
-    public XnatProject addResource(XnatResource resource) {
+    public Project addResource(Resource resource) {
         projectResources.add(resource);
+        return this;
+    }
+
+    public Project extension(Extension<Project> extension) {
+        setExtension(extension);
         return this;
     }
 
@@ -264,7 +288,7 @@ public class XnatProject {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        XnatProject project = (XnatProject) o;
+        Project project = (Project) o;
 
         return id != null ? id.equals(project.id) : project.id == null;
     }

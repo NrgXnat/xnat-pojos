@@ -1,47 +1,51 @@
 package org.nrg.xnat.pojo;
 
+import org.nrg.xnat.Extension;
 import org.nrg.xnat.enums.Gender;
 import org.nrg.xnat.enums.Handedness;
-import org.nrg.xnat.pojo.experiments.XnatSubjectAssessor;
-import org.nrg.xnat.pojo.resources.XnatResource;
+import org.nrg.xnat.pojo.experiments.SubjectAssessor;
+import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 import org.nrg.xnat.util.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class XnatSubject {
+public class Subject {
 
-    protected XnatProject project;
-    protected String label;
-    protected Gender gender = Gender.UNKNOWN;
-    protected int yob;
-    protected int age;
-    protected String dob;
-    protected Handedness handedness = Handedness.UNKNOWN;
-    protected String race;
-    protected String ethnicity;
-    protected int height;
-    protected int weight;
-    protected String src;
-    protected final List<XnatShare> shares = new ArrayList<>();
-    protected final List<XnatResource> resources = new ArrayList<>();
-    protected final List<XnatSubjectAssessor> experiments = new ArrayList<>();
+    private Project project;
+    private String label;
+    private Gender gender = Gender.UNKNOWN;
+    private int yob;
+    private int age;
+    private String dob;
+    private Handedness handedness = Handedness.UNKNOWN;
+    private String race;
+    private String ethnicity;
+    private int height;
+    private int weight;
+    private String src;
+    private int education;
+    private String group;
+    private final List<Share> shares = new ArrayList<>();
+    private final List<Resource> resources = new ArrayList<>();
+    private final List<SubjectAssessor> experiments = new ArrayList<>();
+    private Extension<Subject> extension;
 
-    public XnatSubject(XnatProject project, String label) {
+    public Subject(Project project, String label) {
         this.project = project;
         this.label = label;
     }
 
-    public XnatSubject(XnatProject project) {
+    public Subject(Project project) {
         this(project, RandomUtils.randomID());
     }
 
-    public XnatProject getProject() {
+    public Project getProject() {
         return project;
     }
 
-    public void setProject(XnatProject project) {
+    public void setProject(Project project) {
         this.project = project;
     }
 
@@ -59,6 +63,10 @@ public class XnatSubject {
 
     public void setGender(Gender gender) {
         this.gender = gender;
+    }
+
+    public void setGender(String gender) {
+        setGender(Gender.get(gender));
     }
 
     public int getYob() {
@@ -91,6 +99,10 @@ public class XnatSubject {
 
     public void setHandedness(Handedness handedness) {
         this.handedness = handedness;
+    }
+
+    public void setHandedness(String handedness) {
+        setHandedness(Handedness.get(handedness));
     }
 
     public String getRace() {
@@ -133,121 +145,160 @@ public class XnatSubject {
         this.src = src;
     }
 
-    public List<XnatShare> getShares() {
+    public int getEducation() {
+        return education;
+    }
+
+    public void setEducation(int education) {
+        this.education = education;
+    }
+
+    public String getGroup() {
+        return group;
+    }
+
+    public void setGroup(String group) {
+        this.group = group;
+    }
+
+    public List<Share> getShares() {
         return shares;
     }
 
-    public void setShares(List<XnatShare> shares) {
+    public void setShares(List<Share> shares) {
         ListUtils.copyInto(shares, this.shares);
     }
 
-    public List<XnatResource> getResources() {
+    public List<Resource> getResources() {
         return resources;
     }
 
-    public void setResources(List<XnatResource> resources) {
+    public void setResources(List<Resource> resources) {
         ListUtils.copyInto(resources, this.resources);
     }
 
-    public List<XnatSubjectAssessor> getExperiments() {
+    public List<SubjectAssessor> getExperiments() {
         return experiments;
     }
 
-    public void setExperiments(List<XnatSubjectAssessor> experiments) {
+    public void setExperiments(List<SubjectAssessor> experiments) {
         ListUtils.copyInto(experiments, this.experiments);
     }
 
-    public XnatSubject project(XnatProject project) {
+    public Extension<Subject> getExtension() {
+        return extension;
+    }
+
+    public void setExtension(Extension<Subject> extension) {
+        this.extension = extension;
+    }
+
+    public Subject project(Project project) {
         setProject(project);
         return this;
     }
 
-    public XnatSubject label(String label) {
+    public Subject label(String label) {
         setLabel(label);
         return this;
     }
 
-    public XnatSubject randomLabel() {
+    public Subject randomLabel() {
         return label(RandomUtils.randomID());
     }
 
-    public XnatSubject gender(Gender gender) {
+    public Subject gender(Gender gender) {
         setGender(gender);
         return this;
     }
 
-    public XnatSubject yob(int yob) {
+    public Subject yob(int yob) {
         setYob(yob);
         return this;
     }
 
-    public XnatSubject age(int age) {
+    public Subject age(int age) {
         setAge(age);
         return this;
     }
 
-    public XnatSubject dob(String dob) {
+    public Subject dob(String dob) {
         setDob(dob);
         return this;
     }
 
-    public XnatSubject handedness(Handedness handedness) {
+    public Subject handedness(Handedness handedness) {
         setHandedness(handedness);
         return this;
     }
 
-    public XnatSubject race(String race) {
+    public Subject race(String race) {
         setRace(race);
         return this;
     }
 
-    public XnatSubject ethnicity(String ethnicity) {
+    public Subject ethnicity(String ethnicity) {
         setEthnicity(ethnicity);
         return this;
     }
 
-    public XnatSubject height(int height) {
+    public Subject height(int height) {
         setHeight(height);
         return this;
     }
 
-    public XnatSubject weight(int weight) {
+    public Subject weight(int weight) {
         setWeight(weight);
         return this;
     }
 
-    public XnatSubject src(String src) {
+    public Subject src(String src) {
         setSrc(src);
         return this;
     }
 
-    public XnatSubject shares(List<XnatShare> shares) {
+    public Subject education(int education) {
+        setEducation(education);
+        return this;
+    }
+
+    public Subject shares(List<Share> shares) {
         setShares(shares);
         return this;
     }
 
-    public XnatSubject addShare(XnatShare share) {
+    public Subject addShare(Share share) {
         shares.add(share);
         return this;
     }
 
-    public XnatSubject resources(List<XnatResource> resources) {
+    public Subject resources(List<Resource> resources) {
         setResources(resources);
         return this;
     }
 
-    public XnatSubject addResource(XnatResource resource) {
+    public Subject addResource(Resource resource) {
         resources.add(resource);
         return this;
     }
 
-    public XnatSubject experiments(List<XnatSubjectAssessor> experiments) {
+    public Subject experiments(List<SubjectAssessor> experiments) {
         setExperiments(experiments);
         return this;
     }
 
-    public XnatSubject addExperiment(XnatSubjectAssessor experiment) {
+    public Subject addExperiment(SubjectAssessor experiment) {
         experiments.add(experiment);
+        return this;
+    }
+
+    public Subject extension(Extension<Subject> extension) {
+        setExtension(extension);
+        return this;
+    }
+
+    public Subject group(String group) {
+        setGroup(group);
         return this;
     }
 
@@ -256,7 +307,7 @@ public class XnatSubject {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        XnatSubject that = (XnatSubject) o;
+        Subject that = (Subject) o;
 
         if (project != null ? !project.equals(that.project) : that.project != null) return false;
         return label != null ? label.equals(that.label) : that.label == null;
