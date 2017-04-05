@@ -7,21 +7,21 @@ public enum Accessibility {
     PROTECTED ("protected"),
     PRIVATE ("private");
 
-    private final String name;
+    private final String string;
 
-    Accessibility(String name) {
-        this.name = name;
+    Accessibility(String string) {
+        this.string = string;
     }
 
     public static Accessibility get(String value) {
         for (Accessibility accessibility : values()) {
-            if (StringUtils.equalsIgnoreCase(accessibility.name, value)) return accessibility;
+            if (StringUtils.equalsIgnoreCase(accessibility.string, value)) return accessibility;
         }
         return null;
     }
 
     @Override
     public String toString() {
-        return name;
+        return string;
     }
 }

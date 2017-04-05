@@ -41,6 +41,10 @@ public class Subject {
         this(project, RandomUtils.randomID());
     }
 
+    public Subject() {
+        this(null);
+    }
+
     public Project getProject() {
         return project;
     }

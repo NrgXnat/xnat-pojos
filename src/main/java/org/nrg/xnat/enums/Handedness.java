@@ -8,21 +8,25 @@ public enum Handedness {
     AMBIDEXTROUS ("ambidextrous"),
     UNKNOWN ("unknown");
 
-    private final String name;
+    private final String string;
 
-    Handedness(String name) {
-        this.name = name;
+    Handedness(String string) {
+        this.string = string;
     }
 
     public static Handedness get(String value) {
         for (Handedness handedness : values()) {
-            if (StringUtils.equalsIgnoreCase(handedness.name, value)) return handedness;
+            if (StringUtils.equalsIgnoreCase(handedness.string, value)) return handedness;
         }
         return null;
     }
 
+    public String capitalize() {
+        return StringUtils.capitalize(string);
+    }
+
     @Override
     public String toString() {
-        return name;
+        return string;
     }
 }
