@@ -5,6 +5,11 @@ public class DataType {
     public static final DataType MR_SESSION = new DataType("mr");
     public static final DataType PET_SESSION = new DataType("pet");
     public static final DataType CT_SESSION = new DataType("ct");
+    public static final DataType CR_SESSION = new DataType("cr");
+    public static final DataType PET_MR_SESSION = new DataType("xnat:petmrSessionData", "PETMR", "PET MR Session", "PET MR Sessions");
+
+    public static final DataType PROJECT = new DataType("xnat:projectData", null, "Project", "Projects");
+    public static final DataType SUBJECT = new DataType("xnat:subjectData", null, "Subject", "Subjects");
 
     private String xsiType;
     private String code;
@@ -76,4 +81,26 @@ public class DataType {
         return this;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        DataType dataType = (DataType) o;
+
+        if (xsiType != null ? !xsiType.equals(dataType.xsiType) : dataType.xsiType != null) return false;
+        if (code != null ? !code.equals(dataType.code) : dataType.code != null) return false;
+        if (singularName != null ? !singularName.equals(dataType.singularName) : dataType.singularName != null)
+            return false;
+        return pluralName != null ? pluralName.equals(dataType.pluralName) : dataType.pluralName == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = xsiType != null ? xsiType.hashCode() : 0;
+        result = 31 * result + (code != null ? code.hashCode() : 0);
+        result = 31 * result + (singularName != null ? singularName.hashCode() : 0);
+        result = 31 * result + (pluralName != null ? pluralName.hashCode() : 0);
+        return result;
+    }
 }

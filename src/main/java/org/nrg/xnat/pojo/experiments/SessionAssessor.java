@@ -24,9 +24,10 @@ public class SessionAssessor extends Experiment {
         this.parentSession = parentSession;
     }
 
-    public SessionAssessor parentSession(ImagingSession parentSession) {
+    @SuppressWarnings("unchecked")
+    public <T extends SessionAssessor> T parentSession(ImagingSession parentSession) {
         setParentSession(parentSession);
-        return this;
+        return (T)this;
     }
 
 }

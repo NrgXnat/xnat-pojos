@@ -1,6 +1,8 @@
 package org.nrg.xnat.pojo.experiments;
 
 import org.nrg.xnat.Extension;
+import org.nrg.xnat.enums.Month;
+import org.nrg.xnat.pojo.DataType;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Share;
 import org.nrg.xnat.pojo.Subject;
@@ -16,7 +18,10 @@ public abstract class Experiment {
     protected Project primaryProject;
     protected Subject subject;
     protected String label;
-    protected String xsiType;
+    protected DataType dataType;
+    protected Month month;
+    protected int day;
+    protected int year;
     protected final List<Resource> resources = new ArrayList<>();
     protected final List<Share> shares = new ArrayList<>();
     protected Extension<? extends Experiment> extension;
@@ -45,12 +50,36 @@ public abstract class Experiment {
         this.label = label;
     }
 
-    public String getXsiType() {
-        return xsiType;
+    public DataType getDataType() {
+        return dataType;
     }
 
-    public void setXsiType(String xsiType) {
-        this.xsiType = xsiType;
+    public void setDataType(DataType dataType) {
+        this.dataType = dataType;
+    }
+
+    public Month getMonth() {
+        return month;
+    }
+
+    public void setMonth(Month month) {
+        this.month = month;
+    }
+
+    public int getDay() {
+        return day;
+    }
+
+    public void setDay(int day) {
+        this.day = day;
+    }
+
+    public int getYear() {
+        return year;
+    }
+
+    public void setYear(int year) {
+        this.year = year;
     }
 
     public List<Resource> getResources() {
@@ -87,43 +116,64 @@ public abstract class Experiment {
         return this;
     }
 
-    public Experiment label(String label) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T label(String label) {
         setLabel(label);
-        return this;
+        return (T)this;
     }
 
-    public Experiment randomLabel() {
-        return label(RandomUtils.randomID());
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T dataType(DataType dataType) {
+        setDataType(dataType);
+        return (T)this;
     }
 
-    public Experiment xsiType(String xsiType) {
-        setXsiType(xsiType);
-        return this;
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T month(Month month) {
+        setMonth(month);
+        return (T)this;
     }
 
-    public Experiment resources(List<Resource> resources) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T day(int day) {
+        setDay(day);
+        return (T)this;
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T year(int year) {
+        setYear(year);
+        return (T)this;
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T resources(List<Resource> resources) {
         setResources(resources);
-        return this;
+        return (T)this;
     }
 
-    public Experiment addResource(Resource resource) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T addResource(Resource resource) {
         resources.add(resource);
-        return this;
+        return (T)this;
     }
 
-    public Experiment shares(List<Share> shares) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T shares(List<Share> shares) {
         setShares(shares);
-        return this;
+        return (T)this;
     }
 
-    public Experiment addShare(Share share) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T addShare(Share share) {
         shares.add(share);
-        return this;
+        return (T)this;
     }
 
-    public Experiment extension(Extension<? extends Experiment> extension) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T extension(Extension<? extends Experiment> extension) {
         setExtension(extension);
-        return this;
+        return (T)this;
     }
 
     @Override

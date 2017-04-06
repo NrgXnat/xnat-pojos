@@ -259,7 +259,7 @@ public class Project {
     }
 
     public Project addSubject(Subject subject) {
-        subjects.add(subject);
+        if (!subjects.contains(subject)) subjects.add(subject);
         return this;
     }
 

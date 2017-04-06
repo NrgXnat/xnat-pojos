@@ -292,7 +292,7 @@ public class Subject {
     }
 
     public Subject addExperiment(SubjectAssessor experiment) {
-        experiments.add(experiment);
+        if (!experiments.contains(experiment)) experiments.add(experiment);
         return this;
     }
 

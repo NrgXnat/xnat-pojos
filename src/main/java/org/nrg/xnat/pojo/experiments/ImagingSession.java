@@ -16,14 +16,20 @@ public class ImagingSession extends SubjectAssessor {
     public ImagingSession(Project project, Subject subject, String label) {
         this.primaryProject = project;
         this.subject = subject;
-        this.label = label;
+        this.label = (label != null) ? label : RandomUtils.randomID();
     }
 
     public ImagingSession(Project project, Subject subject) {
-        this(project, subject, RandomUtils.randomID());
+        this(project, subject, null);
     }
 
-    public ImagingSession() {}
+    public ImagingSession(String label) {
+        this(null, null, label);
+    }
+
+    public ImagingSession() {
+        this(null, null, null);
+    }
 
     public List<Scan> getScans() {
         return scans;
@@ -41,24 +47,28 @@ public class ImagingSession extends SubjectAssessor {
         ListUtils.copyInto(assessors, this.assessors);
     }
 
-    public ImagingSession scans(List<Scan> scans) {
+    @SuppressWarnings("unchecked")
+    public <T extends ImagingSession> T scans(List<Scan> scans) {
         ListUtils.copyInto(scans, this.scans);
-        return this;
+        return (T)this;
     }
 
-    public ImagingSession addScan(Scan scan) {
+    @SuppressWarnings("unchecked")
+    public <T extends ImagingSession> T addScan(Scan scan) {
         scans.add(scan);
-        return this;
+        return (T)this;
     }
 
-    public ImagingSession assessors(List<SessionAssessor> assessors) {
+    @SuppressWarnings("unchecked")
+    public <T extends ImagingSession> T assessors(List<SessionAssessor> assessors) {
         ListUtils.copyInto(assessors, this.assessors);
-        return this;
+        return (T)this;
     }
 
-    public ImagingSession addAssessor(SessionAssessor assessor) {
+    @SuppressWarnings("unchecked")
+    public <T extends ImagingSession> T addAssessor(SessionAssessor assessor) {
         assessors.add(assessor);
-        return this;
+        return (T)this;
     }
 
 }
