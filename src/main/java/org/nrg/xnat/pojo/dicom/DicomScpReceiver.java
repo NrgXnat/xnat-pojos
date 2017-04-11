@@ -4,7 +4,7 @@ public class DicomScpReceiver {
 
     private String aeTitle;
     private int port;
-    private boolean enabled;
+    private boolean enabled = true;
     private String host;
     private DicomObjectIdentifier identifier = DicomObjectIdentifier.DEFAULT;
 

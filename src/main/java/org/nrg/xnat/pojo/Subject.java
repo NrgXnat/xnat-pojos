@@ -3,6 +3,7 @@ package org.nrg.xnat.pojo;
 import org.nrg.xnat.Extension;
 import org.nrg.xnat.enums.Gender;
 import org.nrg.xnat.enums.Handedness;
+import org.nrg.xnat.pojo.custom_variable.CustomVariableContainer;
 import org.nrg.xnat.pojo.experiments.SubjectAssessor;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
@@ -11,7 +12,7 @@ import org.nrg.xnat.util.RandomUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Subject {
+public class Subject extends CustomVariableContainer {
 
     private Project project;
     private String label;

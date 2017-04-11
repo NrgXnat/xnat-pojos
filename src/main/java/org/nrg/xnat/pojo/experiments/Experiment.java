@@ -6,6 +6,7 @@ import org.nrg.xnat.pojo.DataType;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Share;
 import org.nrg.xnat.pojo.Subject;
+import org.nrg.xnat.pojo.custom_variable.CustomVariableContainer;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 import org.nrg.xnat.util.RandomUtils;
@@ -13,7 +14,7 @@ import org.nrg.xnat.util.RandomUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Experiment {
+public abstract class Experiment extends CustomVariableContainer {
 
     protected Project primaryProject;
     protected Subject subject;
@@ -106,14 +107,16 @@ public abstract class Experiment {
         this.extension = extension;
     }
 
-    public Experiment project(Project project) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T project(Project project) {
         setPrimaryProject(project);
-        return this;
+        return (T)this;
     }
 
-    public Experiment subject(Subject subject) {
+    @SuppressWarnings("unchecked")
+    public <T extends Experiment> T subject(Subject subject) {
         setSubject(subject);
-        return this;
+        return (T)this;
     }
 
     @SuppressWarnings("unchecked")
