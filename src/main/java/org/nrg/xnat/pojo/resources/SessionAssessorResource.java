@@ -4,7 +4,7 @@ public class SessionAssessorResource extends Resource {
 
     @Override
     public String resourceUrl() {
-        return String.format("/data/projects/%s/subjects/%s/experiments/%s/assessors/%s", project, subject, subjectAssessor, sessionAssessor);
+        return String.format("data/projects/%s/subjects/%s/experiments/%s/assessors/%s", project, subject, subjectAssessor, sessionAssessor);
     }
 
 }

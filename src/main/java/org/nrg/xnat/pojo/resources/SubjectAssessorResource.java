@@ -8,7 +8,7 @@ public class SubjectAssessorResource extends Resource {
 
     @Override
     public String resourceUrl() {
-        return String.format("/data/projects/%s/subjects/%s/experiments/%s", project, subject, subjectAssessor);
+        return String.format("data/projects/%s/subjects/%s/experiments/%s", project, subject, subjectAssessor);
     }
 
     public SubjectAssessorResource(Project project, Subject subject, SubjectAssessor subjectAssessor, String label) {

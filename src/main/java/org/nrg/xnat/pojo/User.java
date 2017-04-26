@@ -11,7 +11,7 @@ public class User {
     private String lastName;
     private boolean verified;
     private boolean enabled;
-    private boolean admin;
+    private boolean admin = false;
     private Extension<User> extension;
 
     public User(String username) {
