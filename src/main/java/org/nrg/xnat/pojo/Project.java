@@ -145,7 +145,7 @@ public class Project {
     }
 
     public List<Subject> getSecondarySubjects() {
-        return subjects;
+        return secondarySubjects;
     }
 
     public void setSecondarySubjects(List<Subject> secondarySubjects) {
