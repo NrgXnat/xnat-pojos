@@ -24,6 +24,7 @@ public class Project {
     private final List<User> collaborators = new ArrayList<>();
     private Accessibility accessibility = Accessibility.PRIVATE;
     private final List<Subject> subjects = new ArrayList<>();
+    private final List<Subject> secondarySubjects = new ArrayList<>();
     private final List<Resource> projectResources = new ArrayList<>();
     private Extension<Project> extension;
 
@@ -143,6 +144,14 @@ public class Project {
         ListUtils.copyInto(subjects, this.subjects);
     }
 
+    public List<Subject> getSecondarySubjects() {
+        return subjects;
+    }
+
+    public void setSecondarySubjects(List<Subject> secondarySubjects) {
+        ListUtils.copyInto(secondarySubjects, this.secondarySubjects);
+    }
+
     public List<Resource> getProjectResources() {
         return projectResources;
     }
@@ -255,6 +264,11 @@ public class Project {
 
     public Project subjects(List<Subject> subjects) {
         setSubjects(subjects);
+        return this;
+    }
+
+    public Project secondarySubjects(List<Subject> subjects) {
+        setSecondarySubjects(subjects);
         return this;
     }
 
