@@ -184,4 +184,23 @@ public abstract class Experiment extends CustomVariableContainer {
         return label;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Experiment that = (Experiment) o;
+
+        if (primaryProject != null ? !primaryProject.equals(that.primaryProject) : that.primaryProject != null)
+            return false;
+        return label != null ? label.equals(that.label) : that.label == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = primaryProject != null ? primaryProject.hashCode() : 0;
+        result = 31 * result + (label != null ? label.hashCode() : 0);
+        return result;
+    }
+
 }
