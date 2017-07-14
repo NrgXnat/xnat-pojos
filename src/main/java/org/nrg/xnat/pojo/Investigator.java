@@ -10,6 +10,7 @@ public class Investigator {
     private String department;
     private String email;
     private String phone;
+    private int xnatInvestigatordataId;
     private Extension<Investigator> extension;
 
     public Investigator() {}
@@ -74,6 +75,18 @@ public class Investigator {
         this.phone = phone;
     }
 
+    public int getXnatInvestigatordataId() {
+        return xnatInvestigatordataId;
+    }
+
+    public void setXnatInvestigatordataId(int xnatInvestigatordataId) {
+        this.xnatInvestigatordataId = xnatInvestigatordataId;
+    }
+
+    public void setXnatInvestigatordataId(String xnatInvestigatordataId) {
+        this.xnatInvestigatordataId = Integer.parseInt(xnatInvestigatordataId);
+    }
+
     public Extension<Investigator> getExtension() {
         return extension;
     }
@@ -114,6 +127,11 @@ public class Investigator {
 
     public Investigator email(String email) {
         setEmail(email);
+        return this;
+    }
+
+    public Investigator id(int id) {
+        setXnatInvestigatordataId(id);
         return this;
     }
 
