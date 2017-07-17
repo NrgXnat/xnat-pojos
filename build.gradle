@@ -1,6 +1,6 @@
 def groupName = 'org.nrg'
 def artifactName = 'xnat-pojos'
-def pluginVersion = '2.0-SNAPSHOT'
+def pluginVersion = '2.0'
 
 group groupName
 version pluginVersion
