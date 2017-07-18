@@ -1,4 +1,4 @@
-package org.nrg.xnat.pojo;
+package org.nrg.xnat.pojo.users;
 
 import org.nrg.xnat.Extension;
 

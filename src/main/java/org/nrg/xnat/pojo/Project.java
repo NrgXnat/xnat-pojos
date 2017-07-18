@@ -3,11 +3,16 @@ package org.nrg.xnat.pojo;
 import org.nrg.xnat.Extension;
 import org.nrg.xnat.enums.Accessibility;
 import org.nrg.xnat.pojo.resources.Resource;
+import org.nrg.xnat.pojo.users.User;
+import org.nrg.xnat.pojo.users.UserGroup;
+import org.nrg.xnat.pojo.users.UserGroups;
 import org.nrg.xnat.util.ListUtils;
 import org.nrg.xnat.util.RandomUtils;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Project {
 
@@ -19,9 +24,7 @@ public class Project {
     private final List<String> aliases = new ArrayList<>();
     private Investigator pi;
     private final List<Investigator> investigators = new ArrayList<>();
-    private final List<User> owners = new ArrayList<>();
-    private final List<User> members = new ArrayList<>();
-    private final List<User> collaborators = new ArrayList<>();
+    private final Map<UserGroup, List<User>> users = constructDefaultUserMap();
     private Accessibility accessibility = Accessibility.PRIVATE;
     private final List<Subject> subjects = new ArrayList<>();
     private final List<Subject> secondarySubjects = new ArrayList<>();
@@ -100,28 +103,32 @@ public class Project {
         ListUtils.copyInto(investigators, this.investigators);
     }
 
+    public Map<UserGroup, List<User>> getUsers() {
+        return users;
+    }
+
     public List<User> getOwners() {
-        return owners;
+        return users.get(UserGroups.OWNER);
     }
 
     public void setOwners(List<User> owners) {
-        ListUtils.copyInto(owners, this.owners);
+        ListUtils.copyInto(owners, getOwners());
     }
 
     public List<User> getMembers() {
-        return members;
+        return users.get(UserGroups.MEMBER);
     }
 
     public void setMembers(List<User> members) {
-        ListUtils.copyInto(members, this.members);
+        ListUtils.copyInto(members, getMembers());
     }
 
     public List<User> getCollaborators() {
-        return collaborators;
+        return users.get(UserGroups.COLLABORATOR);
     }
 
     public void setCollaborators(List<User> collaborators) {
-        ListUtils.copyInto(collaborators, this.collaborators);
+        ListUtils.copyInto(collaborators, getCollaborators());
     }
 
     public Accessibility getAccessibility() {
@@ -228,7 +235,7 @@ public class Project {
     }
 
     public Project addOwner(User owner) {
-        owners.add(owner);
+        getOwners().add(owner);
         return this;
     }
 
@@ -238,7 +245,7 @@ public class Project {
     }
 
     public Project addMember(User member) {
-        members.add(member);
+        getMembers().add(member);
         return this;
     }
 
@@ -248,7 +255,7 @@ public class Project {
     }
 
     public Project addCollaborator(User collaborator) {
-        collaborators.add(collaborator);
+        getCollaborators().add(collaborator);
         return this;
     }
 
@@ -290,6 +297,20 @@ public class Project {
     public Project extension(Extension<Project> extension) {
         setExtension(extension);
         return this;
+    }
+
+    public Project addUserGroup(UserGroup userGroup, List<User> userList) {
+        final List<User> listCopy = ListUtils.copy(userList);
+        users.put(userGroup, listCopy);
+        return this;
+    }
+
+    private Map<UserGroup, List<User>> constructDefaultUserMap() {
+        final Map<UserGroup, List<User>> userMap = new HashMap<>();
+        userMap.put(UserGroups.OWNER, new ArrayList<User>());
+        userMap.put(UserGroups.MEMBER, new ArrayList<User>());
+        userMap.put(UserGroups.COLLABORATOR, new ArrayList<User>());
+        return userMap;
     }
 
     @Override

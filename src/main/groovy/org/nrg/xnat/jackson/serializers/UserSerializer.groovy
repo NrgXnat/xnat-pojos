@@ -2,7 +2,7 @@ package org.nrg.xnat.jackson.serializers
 
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.databind.SerializerProvider
-import org.nrg.xnat.pojo.User
+import org.nrg.xnat.pojo.users.User
 
 class UserSerializer extends CustomSerializer<User> {
 

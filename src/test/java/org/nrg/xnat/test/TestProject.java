@@ -4,7 +4,7 @@ import org.nrg.xnat.enums.Accessibility;
 import org.nrg.xnat.pojo.Investigator;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Subject;
-import org.nrg.xnat.pojo.User;
+import org.nrg.xnat.pojo.users.User;
 import org.nrg.xnat.pojo.resources.ProjectResource;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.testng.annotations.Test;

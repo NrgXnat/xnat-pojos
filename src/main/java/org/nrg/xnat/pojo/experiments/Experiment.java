@@ -1,7 +1,7 @@
 package org.nrg.xnat.pojo.experiments;
 
+import org.joda.time.LocalDate;
 import org.nrg.xnat.Extension;
-import org.nrg.xnat.enums.Month;
 import org.nrg.xnat.pojo.DataType;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Share;
@@ -9,7 +9,6 @@ import org.nrg.xnat.pojo.Subject;
 import org.nrg.xnat.pojo.custom_variable.CustomVariableContainer;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
-import org.nrg.xnat.util.RandomUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +19,8 @@ public abstract class Experiment extends CustomVariableContainer {
     protected Subject subject;
     protected String label;
     protected DataType dataType;
-    protected Month month;
-    protected int day;
-    protected int year;
+    protected LocalDate date;
+    protected String accessionNumber;
     protected final List<Resource> resources = new ArrayList<>();
     protected final List<Share> shares = new ArrayList<>();
     protected Extension<? extends Experiment> extension;
@@ -59,28 +57,20 @@ public abstract class Experiment extends CustomVariableContainer {
         this.dataType = dataType;
     }
 
-    public Month getMonth() {
-        return month;
+    public LocalDate getDate() {
+        return date;
     }
 
-    public void setMonth(Month month) {
-        this.month = month;
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
 
-    public int getDay() {
-        return day;
+    public String getAccessionNumber() {
+        return accessionNumber;
     }
 
-    public void setDay(int day) {
-        this.day = day;
-    }
-
-    public int getYear() {
-        return year;
-    }
-
-    public void setYear(int year) {
-        this.year = year;
+    public void setAccessionNumber(String accessionNumber) {
+        this.accessionNumber = accessionNumber;
     }
 
     public List<Resource> getResources() {
@@ -132,20 +122,14 @@ public abstract class Experiment extends CustomVariableContainer {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Experiment> T month(Month month) {
-        setMonth(month);
+    public <T extends Experiment> T date(LocalDate date) {
+        setDate(date);
         return (T)this;
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Experiment> T day(int day) {
-        setDay(day);
-        return (T)this;
-    }
-
-    @SuppressWarnings("unchecked")
-    public <T extends Experiment> T year(int year) {
-        setYear(year);
+    public <T extends Experiment> T accessionNumber(String accessionNumber) {
+        setAccessionNumber(accessionNumber);
         return (T)this;
     }
 
