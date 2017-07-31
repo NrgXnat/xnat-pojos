@@ -1,8 +1,6 @@
 package org.nrg.xnat.pojo;
 
-import org.nrg.xnat.Extension;
-
-public class Investigator {
+public class Investigator extends Extensible<Investigator> {
     private String title;
     private String firstname;
     private String lastname;
@@ -11,7 +9,6 @@ public class Investigator {
     private String email;
     private String phone;
     private int xnatInvestigatordataId;
-    private Extension<Investigator> extension;
 
     public Investigator() {}
 
@@ -88,11 +85,11 @@ public class Investigator {
     }
 
     public Extension<Investigator> getExtension() {
-        return extension;
+        return super.getExtension();
     }
 
     public void setExtension(Extension<Investigator> extension) {
-        this.extension = extension;
+        super.setExtension(extension);
     }
 
     public Investigator title(String title) {

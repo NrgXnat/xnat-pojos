@@ -1,10 +1,11 @@
 package org.nrg.xnat.pojo;
 
-import org.nrg.xnat.Extension;
+import org.joda.time.LocalDate;
 import org.nrg.xnat.enums.Gender;
 import org.nrg.xnat.enums.Handedness;
 import org.nrg.xnat.pojo.custom_variable.CustomVariableContainer;
 import org.nrg.xnat.pojo.experiments.SubjectAssessor;
+import org.nrg.xnat.pojo.extensions.SubjectExtension;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 import org.nrg.xnat.util.RandomUtils;
@@ -12,14 +13,14 @@ import org.nrg.xnat.util.RandomUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Subject extends CustomVariableContainer {
+public class Subject extends CustomVariableContainer<Subject> {
 
     private Project project;
     private String label;
     private Gender gender = Gender.UNKNOWN;
     private int yob;
     private int age;
-    private String dob;
+    private LocalDate dob;
     private Handedness handedness = Handedness.UNKNOWN;
     private String race;
     private String ethnicity;
@@ -28,13 +29,14 @@ public class Subject extends CustomVariableContainer {
     private String src;
     private int education;
     private String group;
+    private String accessionNumber;
+    private Investigator pi;
     private final List<Share> shares = new ArrayList<>();
     private final List<Resource> resources = new ArrayList<>();
     private final List<SubjectAssessor> experiments = new ArrayList<>();
-    private Extension<Subject> extension;
 
     public Subject(Project project, String label) {
-        this.project = project;
+        setProject(project);
         this.label = label;
     }
 
@@ -52,6 +54,7 @@ public class Subject extends CustomVariableContainer {
 
     public void setProject(Project project) {
         this.project = project;
+        if (project != null) project.addSubject(this);
     }
 
     public String getLabel() {
@@ -90,11 +93,11 @@ public class Subject extends CustomVariableContainer {
         this.age = age;
     }
 
-    public String getDob() {
+    public LocalDate getDob() {
         return dob;
     }
 
-    public void setDob(String dob) {
+    public void setDob(LocalDate dob) {
         this.dob = dob;
     }
 
@@ -158,6 +161,22 @@ public class Subject extends CustomVariableContainer {
         this.education = education;
     }
 
+    public String getAccessionNumber() {
+        return accessionNumber;
+    }
+
+    public void setAccessionNumber(String accessionNumber) {
+        this.accessionNumber = accessionNumber;
+    }
+
+    public Investigator getPi() {
+        return pi;
+    }
+
+    public void setPi(Investigator pi) {
+        this.pi = pi;
+    }
+
     public String getGroup() {
         return group;
     }
@@ -183,19 +202,23 @@ public class Subject extends CustomVariableContainer {
     }
 
     public List<SubjectAssessor> getExperiments() {
-        return experiments;
+        return ListUtils.copy(experiments);
     }
 
     public void setExperiments(List<SubjectAssessor> experiments) {
         ListUtils.copyInto(experiments, this.experiments);
     }
 
-    public Extension<Subject> getExtension() {
-        return extension;
+    public void removeExperiment(SubjectAssessor subjectAssessor) {
+        experiments.remove(subjectAssessor);
     }
 
-    public void setExtension(Extension<Subject> extension) {
-        this.extension = extension;
+    public SubjectExtension getExtension() {
+        return (SubjectExtension) super.getExtension();
+    }
+
+    public void setExtension(SubjectExtension extension) {
+        super.setExtension(extension);
     }
 
     public Subject project(Project project) {
@@ -227,7 +250,7 @@ public class Subject extends CustomVariableContainer {
         return this;
     }
 
-    public Subject dob(String dob) {
+    public Subject dob(LocalDate dob) {
         setDob(dob);
         return this;
     }
@@ -283,7 +306,7 @@ public class Subject extends CustomVariableContainer {
     }
 
     public Subject addResource(Resource resource) {
-        resources.add(resource);
+        if (!resources.contains(resource)) resources.add(resource);
         return this;
     }
 
@@ -297,8 +320,18 @@ public class Subject extends CustomVariableContainer {
         return this;
     }
 
-    public Subject extension(Extension<Subject> extension) {
+    public Subject extension(SubjectExtension extension) {
         setExtension(extension);
+        return this;
+    }
+
+    public Subject accessionNumber(String accessionNumber) {
+        setAccessionNumber(accessionNumber);
+        return this;
+    }
+
+    public Subject pi(Investigator investigator) {
+        setPi(investigator);
         return this;
     }
 

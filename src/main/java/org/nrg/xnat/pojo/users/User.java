@@ -1,8 +1,9 @@
 package org.nrg.xnat.pojo.users;
 
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extensible;
+import org.nrg.xnat.pojo.Extension;
 
-public class User {
+public class User extends Extensible<User> {
 
     private String username;
     private String password;
@@ -12,7 +13,6 @@ public class User {
     private boolean verified;
     private boolean enabled;
     private boolean admin = false;
-    private Extension<User> extension;
 
     public User(String username) {
         this.username = username;
@@ -85,11 +85,11 @@ public class User {
     }
 
     public Extension<User> getExtension() {
-        return extension;
+        return super.getExtension();
     }
 
     public void setExtension(Extension<User> extension) {
-        this.extension = extension;
+        super.setExtension(extension);
     }
 
     public User username(String username) {

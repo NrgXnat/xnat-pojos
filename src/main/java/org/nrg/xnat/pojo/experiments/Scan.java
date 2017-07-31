@@ -1,13 +1,14 @@
 package org.nrg.xnat.pojo.experiments;
 
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extensible;
+import org.nrg.xnat.pojo.Extension;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.util.ListUtils;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Scan {
+public class Scan extends Extensible<Scan> {
 
     private ImagingSession session;
     private String id;
@@ -17,11 +18,13 @@ public class Scan {
     private String note;
     private String quality = "usable";
     private final List<Resource> scanResources = new ArrayList<>();
-    private Extension<Scan> extension;
 
     public Scan(ImagingSession session, String id) {
         this.session = session;
         this.id = id;
+        if (session != null) {
+            session.addScan(this);
+        }
     }
 
     public Scan() {}
@@ -32,6 +35,7 @@ public class Scan {
 
     public void setSession(ImagingSession session) {
         this.session = session;
+        if (session != null) session.addScan(this);
     }
 
     public String getId() {
@@ -91,11 +95,11 @@ public class Scan {
     }
 
     public Extension<Scan> getExtension() {
-        return extension;
+        return super.getExtension();
     }
 
     public void setExtension(Extension<Scan> extension) {
-        this.extension = extension;
+        super.setExtension(extension);
     }
 
     public Scan session(ImagingSession session) {
@@ -139,7 +143,7 @@ public class Scan {
     }
 
     public Scan addResource(Resource resource) {
-        scanResources.add(resource);
+        if (!scanResources.contains(resource)) scanResources.add(resource);
         return this;
     }
 

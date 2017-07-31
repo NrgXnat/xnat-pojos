@@ -1,14 +1,14 @@
 package org.nrg.xnat.pojo.resources;
 
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extensible;
+import org.nrg.xnat.pojo.extensions.ResourceFileExtension;
 
-public class ResourceFile {
+public class ResourceFile extends Extensible<ResourceFile> {
 
     private String name;
     private Resource resourceFolder;
     private boolean unzip = false;
     private String content;
-    private Extension<ResourceFile> extension;
 
     public ResourceFile(Resource resourceFolder, String name) {
         this.resourceFolder = resourceFolder;
@@ -49,12 +49,12 @@ public class ResourceFile {
         this.content = content;
     }
 
-    public Extension<ResourceFile> getExtension() {
-        return extension;
+    public ResourceFileExtension getExtension() {
+        return (ResourceFileExtension) super.getExtension();
     }
 
-    public void setExtension(Extension<ResourceFile> extension) {
-        this.extension = extension;
+    public void setExtension(ResourceFileExtension extension) {
+        super.setExtension(extension);
     }
 
     public ResourceFile name(String name) {
@@ -77,7 +77,7 @@ public class ResourceFile {
         return this;
     }
 
-    public ResourceFile extension(Extension<ResourceFile> extension) {
+    public ResourceFile extension(ResourceFileExtension extension) {
         setExtension(extension);
         return this;
     }

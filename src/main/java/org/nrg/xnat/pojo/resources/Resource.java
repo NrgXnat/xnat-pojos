@@ -1,6 +1,7 @@
 package org.nrg.xnat.pojo.resources;
 
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extensible;
+import org.nrg.xnat.pojo.Extension;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Subject;
 import org.nrg.xnat.pojo.experiments.Scan;
@@ -11,13 +12,14 @@ import org.nrg.xnat.util.ListUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Resource {
+public abstract class Resource extends Extensible<Resource> {
     protected Project project;
     protected Subject subject;
     protected SubjectAssessor subjectAssessor;
     protected Scan scan;
     protected SessionAssessor sessionAssessor;
     protected String folder;
+    protected String format;
     protected final List<ResourceFile> resourceFiles = new ArrayList<>();
     protected Extension<Resource> extension;
 
@@ -71,6 +73,14 @@ public abstract class Resource {
         this.folder = folder;
     }
 
+    public String getFormat() {
+        return format;
+    }
+
+    public void setFormat(String format) {
+        this.format = format;
+    }
+
     public List<ResourceFile> getResourceFiles() {
         return resourceFiles;
     }
@@ -114,6 +124,11 @@ public abstract class Resource {
 
     public Resource folder(String label) {
         setFolder(label);
+        return this;
+    }
+
+    public Resource format(String format) {
+        setFormat(format);
         return this;
     }
 

@@ -5,7 +5,9 @@ import org.nrg.xnat.jackson.deserializers.*
 import org.nrg.xnat.pojo.Investigator
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
+import org.nrg.xnat.pojo.experiments.Experiment
 import org.nrg.xnat.pojo.experiments.Scan
+import org.reflections.Reflections
 
 class XnatRestReadDeserializationModule {
 
@@ -15,6 +17,9 @@ class XnatRestReadDeserializationModule {
         module.addDeserializer(Investigator, new InvestigatorDeserializer())
         module.addDeserializer(Project, new ProjectDeserializer())
         module.addDeserializer(Subject, new SubjectDeserializer())
+        for (Class<? extends Experiment> experiment : new Reflections("org.nrg.xnat.pojo.experiments").getSubTypesOf(Experiment)) {
+            module.addDeserializer(experiment, new ExperimentDeserializer(experiment))
+        }
         module.addDeserializer(Scan, new ScanDeserializer())
 
         module

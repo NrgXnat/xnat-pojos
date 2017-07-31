@@ -16,6 +16,9 @@ public class SubjectAssessorResource extends Resource {
         setSubject(subject);
         setSubjectAssessor(subjectAssessor);
         setFolder(label);
+        if (subjectAssessor != null) {
+            subjectAssessor.addResource(this);
+        }
     }
 
     public SubjectAssessorResource() {

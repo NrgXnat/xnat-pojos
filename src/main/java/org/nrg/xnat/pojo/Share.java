@@ -1,15 +1,24 @@
 package org.nrg.xnat.pojo;
 
-import org.nrg.xnat.Extension;
-
-public class Share {
+public class Share extends Extensible<Share> {
     private String destinationProject;
     private String destinationLabel;
-    private Extension<Share> extension;
 
     public Share(String project, String label) {
         destinationProject = project;
         destinationLabel = label;
+    }
+
+    public Share(Project project, String label) {
+        this(project.getId(), label);
+    }
+
+    public Share(String project) {
+        this(project, null);
+    }
+
+    public Share(Project project) {
+        this(project.getId());
     }
 
     public Share() {}
@@ -31,11 +40,11 @@ public class Share {
     }
 
     public Extension<Share> getExtension() {
-        return extension;
+        return super.getExtension();
     }
 
     public void setExtension(Extension<Share> extension) {
-        this.extension = extension;
+        super.setExtension(extension);
     }
 
     public Share destinationProject(String project) {

@@ -70,6 +70,7 @@ dependencies {
     compile("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:${vJackson}")
     compile("com.fasterxml.jackson.datatype:jackson-datatype-hibernate4:${vJackson}")
     compile("joda-time:joda-time:${vJodaTime}")
+    compile('org.reflections:reflections')
 
     testCompile 'org.testng:testng'
 }

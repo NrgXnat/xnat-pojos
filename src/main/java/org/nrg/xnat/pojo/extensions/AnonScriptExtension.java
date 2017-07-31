@@ -1,10 +1,10 @@
 package org.nrg.xnat.pojo.extensions;
 
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extension;
 import org.nrg.xnat.enums.ScriptLocation;
 import org.nrg.xnat.pojo.AnonScript;
 
-public abstract class AnonScriptExtension implements Extension<AnonScript> {
+public abstract class AnonScriptExtension extends Extension<AnonScript> {
 
     private ScriptLocation location;
     private String locationData;

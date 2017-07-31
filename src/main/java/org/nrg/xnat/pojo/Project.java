@@ -1,7 +1,8 @@
 package org.nrg.xnat.pojo;
 
-import org.nrg.xnat.Extension;
 import org.nrg.xnat.enums.Accessibility;
+import org.nrg.xnat.enums.PrearchiveCode;
+import org.nrg.xnat.pojo.extensions.ProjectExtension;
 import org.nrg.xnat.pojo.resources.Resource;
 import org.nrg.xnat.pojo.users.User;
 import org.nrg.xnat.pojo.users.UserGroup;
@@ -14,7 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Project {
+public class Project extends Extensible<Project> {
 
     private String id;
     private String runningTitle;
@@ -26,12 +27,13 @@ public class Project {
     private final List<Investigator> investigators = new ArrayList<>();
     private final Map<UserGroup, List<User>> users = constructDefaultUserMap();
     private Accessibility accessibility = Accessibility.PRIVATE;
+    private PrearchiveCode prearchiveCode;
     private final List<Subject> subjects = new ArrayList<>();
     private final List<Subject> secondarySubjects = new ArrayList<>();
     private final List<Resource> projectResources = new ArrayList<>();
-    private Extension<Project> extension;
 
     public Project(String id) {
+        super();
         setId(id);
     }
 
@@ -143,12 +145,24 @@ public class Project {
         setAccessibility(Accessibility.get(accessibility));
     }
 
+    public PrearchiveCode getPrearchiveCode() {
+        return prearchiveCode;
+    }
+
+    public void setPrearchiveCode(PrearchiveCode prearchiveCode) {
+        this.prearchiveCode = prearchiveCode;
+    }
+
     public List<Subject> getSubjects() {
-        return subjects;
+        return ListUtils.copy(subjects);
     }
 
     public void setSubjects(List<Subject> subjects) {
         ListUtils.copyInto(subjects, this.subjects);
+    }
+
+    public void removeSubject(Subject subject) {
+        subjects.remove(subject);
     }
 
     public List<Subject> getSecondarySubjects() {
@@ -167,12 +181,12 @@ public class Project {
         ListUtils.copyInto(projectResources, this.projectResources);
     }
 
-    public Extension<Project> getExtension() {
-        return extension;
+    public ProjectExtension getExtension() {
+        return (ProjectExtension)super.getExtension();
     }
 
-    public void setExtension(Extension<Project> extension) {
-        this.extension = extension;
+    public void setExtension(ProjectExtension extension) {
+        super.setExtension(extension);
     }
 
     public Project id(String id) {
@@ -269,6 +283,11 @@ public class Project {
         return this;
     }
 
+    public Project prearchiveCode(PrearchiveCode code) {
+        setPrearchiveCode(code);
+        return this;
+    }
+
     public Project subjects(List<Subject> subjects) {
         setSubjects(subjects);
         return this;
@@ -290,11 +309,11 @@ public class Project {
     }
 
     public Project addResource(Resource resource) {
-        projectResources.add(resource);
+        if (!projectResources.contains(resource)) projectResources.add(resource);
         return this;
     }
 
-    public Project extension(Extension<Project> extension) {
+    public Project extension(ProjectExtension extension) {
         setExtension(extension);
         return this;
     }

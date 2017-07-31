@@ -6,6 +6,7 @@ import org.nrg.xnat.pojo.Investigator
 import org.nrg.xnat.pojo.Project
 import org.nrg.xnat.pojo.Subject
 import org.nrg.xnat.pojo.experiments.Experiment
+import org.nrg.xnat.pojo.resources.Resource
 import org.nrg.xnat.pojo.users.User
 import org.nrg.xnat.pojo.experiments.Scan
 import org.nrg.xnat.pojo.resources.ResourceFile
@@ -20,6 +21,7 @@ class XnatRestWriteSerializationModule {
         module.addSerializer(Experiment, new ExperimentSerializer())
         module.addSerializer(Scan, new ScanSerializer())
 
+        module.addSerializer(Resource, new ResourceSerializer())
         module.addSerializer(ResourceFile, new ResourceFileSerializer())
 
         module.addSerializer(User, new UserSerializer())

@@ -11,6 +11,10 @@ class SubjectSerializer extends CustomSerializer<Subject> {
         gen.writeStartObject()
 
         writeStandardValues(gen, value)
+        if (value.getPi() != null) {
+            gen.writeStringField('pi_firstname', value.getPi().firstname)
+            gen.writeStringField('pi_lastname', value.getPi().lastname)
+        }
 
         gen.writeEndObject()
     }
@@ -26,6 +30,10 @@ class SubjectSerializer extends CustomSerializer<Subject> {
         writeIntFieldIfNonzero(gen, 'height', subject.height)
         writeIntFieldIfNonzero(gen, 'weight', subject.weight)
         writeStringFieldIfNonempty(gen, 'src', subject.src)
+        writeStringFieldIfNonempty(gen, 'group', subject.group)
+        if (subject.dob != null) {
+            gen.writeStringField('dob', subject.dob.toString('yyyy-MM-dd'))
+        }
     }
 
 }

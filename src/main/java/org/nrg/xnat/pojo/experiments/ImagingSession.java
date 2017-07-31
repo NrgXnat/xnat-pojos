@@ -14,9 +14,7 @@ public class ImagingSession extends SubjectAssessor {
     protected final List<SessionAssessor> assessors = new ArrayList<>();
 
     public ImagingSession(Project project, Subject subject, String label) {
-        this.primaryProject = project;
-        this.subject = subject;
-        this.label = (label != null) ? label : RandomUtils.randomID();
+        super(project, subject, label);
     }
 
     public ImagingSession(Project project, Subject subject) {
@@ -40,11 +38,15 @@ public class ImagingSession extends SubjectAssessor {
     }
 
     public List<SessionAssessor> getAssessors() {
-        return assessors;
+        return ListUtils.copy(assessors);
     }
 
     public void setAssessors(List<SessionAssessor> assessors) {
         ListUtils.copyInto(assessors, this.assessors);
+    }
+
+    public void removeAssessor(SessionAssessor assessor) {
+        assessors.remove(assessor);
     }
 
     @SuppressWarnings("unchecked")
@@ -55,7 +57,7 @@ public class ImagingSession extends SubjectAssessor {
 
     @SuppressWarnings("unchecked")
     public <T extends ImagingSession> T addScan(Scan scan) {
-        scans.add(scan);
+        if (!scans.contains(scan)) scans.add(scan);
         return (T)this;
     }
 
@@ -67,7 +69,7 @@ public class ImagingSession extends SubjectAssessor {
 
     @SuppressWarnings("unchecked")
     public <T extends ImagingSession> T addAssessor(SessionAssessor assessor) {
-        assessors.add(assessor);
+        if (!assessors.contains(assessor)) assessors.add(assessor);
         return (T)this;
     }
 

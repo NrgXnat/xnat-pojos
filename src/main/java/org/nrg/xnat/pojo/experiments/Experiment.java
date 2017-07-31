@@ -1,7 +1,7 @@
 package org.nrg.xnat.pojo.experiments;
 
 import org.joda.time.LocalDate;
-import org.nrg.xnat.Extension;
+import org.nrg.xnat.pojo.Extension;
 import org.nrg.xnat.pojo.DataType;
 import org.nrg.xnat.pojo.Project;
 import org.nrg.xnat.pojo.Share;
@@ -13,7 +13,7 @@ import org.nrg.xnat.util.ListUtils;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class Experiment extends CustomVariableContainer {
+public abstract class Experiment extends CustomVariableContainer<Experiment> {
 
     protected Project primaryProject;
     protected Subject subject;
@@ -23,7 +23,6 @@ public abstract class Experiment extends CustomVariableContainer {
     protected String accessionNumber;
     protected final List<Resource> resources = new ArrayList<>();
     protected final List<Share> shares = new ArrayList<>();
-    protected Extension<? extends Experiment> extension;
 
     public Project getPrimaryProject() {
         return primaryProject;
@@ -89,12 +88,12 @@ public abstract class Experiment extends CustomVariableContainer {
         ListUtils.copyInto(shares, this.shares);
     }
 
-    public Extension<? extends Experiment> getExtension() {
-        return extension;
+    public Extension<Experiment> getExtension() {
+        return super.getExtension();
     }
 
-    public void setExtension(Extension<? extends Experiment> extension) {
-        this.extension = extension;
+    protected void setExtension(Extension<Experiment> extension) {
+        super.setExtension(extension);
     }
 
     @SuppressWarnings("unchecked")
@@ -141,7 +140,7 @@ public abstract class Experiment extends CustomVariableContainer {
 
     @SuppressWarnings("unchecked")
     public <T extends Experiment> T addResource(Resource resource) {
-        resources.add(resource);
+        if (!resources.contains(resource)) resources.add(resource);
         return (T)this;
     }
 
@@ -158,7 +157,7 @@ public abstract class Experiment extends CustomVariableContainer {
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Experiment> T extension(Extension<? extends Experiment> extension) {
+    protected <T extends Experiment> T extension(Extension<Experiment> extension) {
         setExtension(extension);
         return (T)this;
     }

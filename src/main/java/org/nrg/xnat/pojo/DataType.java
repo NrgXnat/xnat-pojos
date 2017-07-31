@@ -1,15 +1,24 @@
 package org.nrg.xnat.pojo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DataType {
 
-    public static final DataType MR_SESSION = new DataType("mr");
-    public static final DataType PET_SESSION = new DataType("pet");
-    public static final DataType CT_SESSION = new DataType("ct");
-    public static final DataType CR_SESSION = new DataType("cr");
-    public static final DataType PET_MR_SESSION = new DataType("xnat:petmrSessionData", "PETMR", "PET MR Session", "PET MR Sessions");
+    public static final List<DataType> KNOWN_TYPES = new ArrayList<>();
 
     public static final DataType PROJECT = new DataType("xnat:projectData", null, "Project", "Projects");
     public static final DataType SUBJECT = new DataType("xnat:subjectData", null, "Subject", "Subjects");
+    public static final DataType MR_SESSION = makeSessionDataType("mr");
+    public static final DataType PET_SESSION = makeSessionDataType("pet");
+    public static final DataType CT_SESSION = makeSessionDataType("ct");
+    public static final DataType CR_SESSION = makeSessionDataType("cr");
+    public static final DataType PET_MR_SESSION = new DataType("xnat:petmrSessionData", "PETMR", "PET MR Session", "PET MR Sessions");
+    public static final DataType MANUAL_QC = new DataType("xnat:qcManualAssessorData", "MQC", "Manual QC", "Manual QCs");
+    public static final DataType QC = new DataType("xnat:qcAssessmentData", "QC", "Auto QC", "Auto QCs");
+    public static final DataType MR_SCAN = makeScanDataType("mr");
+    public static final DataType PET_SCAN = makeScanDataType("pet");
+    public static final DataType CT_SCAN = makeScanDataType("ct");
 
     private String xsiType;
     private String code;
@@ -21,13 +30,25 @@ public class DataType {
         this.code = code;
         this.singularName = singularName;
         this.pluralName = pluralName;
-    }
-
-    public DataType(String sessionCode) {
-        this(String.format("xnat:%sSessionData", sessionCode.toLowerCase()), sessionCode.toUpperCase(), String.format("%s Session", sessionCode.toUpperCase()), String.format("%s Sessions", sessionCode.toUpperCase()));
+        KNOWN_TYPES.add(this);
     }
 
     public DataType() {}
+
+    public static DataType makeSessionDataType(String sessionCode) {
+        return new DataType(String.format("xnat:%sSessionData", sessionCode.toLowerCase()), sessionCode.toUpperCase(), String.format("%s Session", sessionCode.toUpperCase()), String.format("%s Sessions", sessionCode.toUpperCase()));
+    }
+
+    public static DataType makeScanDataType(String sessionCode) {
+        return new DataType(String.format("xnat:%sScanData", sessionCode.toLowerCase()), null, null, null);
+    }
+
+    public static DataType lookup(String xsiType) {
+        for (DataType dataType : KNOWN_TYPES) {
+            if (dataType.getXsiType().equals(xsiType)) return dataType;
+        }
+        return new DataType().xsiType(xsiType);
+    }
 
     public String getXsiType() {
         return xsiType;

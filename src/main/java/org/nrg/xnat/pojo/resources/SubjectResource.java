@@ -14,6 +14,9 @@ public class SubjectResource extends Resource {
         setProject(project);
         setSubject(subject);
         setFolder(label);
+        if (subject != null) {
+            subject.addResource(this);
+        }
     }
 
     public SubjectResource() {

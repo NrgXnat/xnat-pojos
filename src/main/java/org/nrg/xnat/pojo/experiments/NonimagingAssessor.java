@@ -6,11 +6,11 @@ import org.nrg.xnat.pojo.Subject;
 public class NonimagingAssessor extends SubjectAssessor {
 
     public NonimagingAssessor(Project project, Subject subject, String label) {
-        this.primaryProject = project;
-        this.subject = subject;
-        this.label = label;
+        super(project, subject, label);
     }
 
-    public NonimagingAssessor() {}
+    public NonimagingAssessor() {
+        super(null, null, null);
+    }
 
 }

@@ -12,6 +12,9 @@ public class ProjectResource extends Resource {
     public ProjectResource(Project project, String label) {
         setProject(project);
         setFolder(label);
+        if (project != null) {
+            project.addResource(this);
+        }
     }
 
     public ProjectResource() {
